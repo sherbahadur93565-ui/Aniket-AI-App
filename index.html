@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -10,132 +11,116 @@
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f0fbf6;
- color:#183d31;
+ background:#f0faf5;
+ color:#173d30;
 }
 header{
- background:linear-gradient(135deg,#c9f6df,#eafff3);
- padding:25px 15px;
- text-align:center;
- border-radius:0 0 28px 28px;
-}
-.logo{font-size:65px}
-h1{color:#078653;margin:5px}
-header p{font-size:17px}
-nav{
+ background:#d6f8e5;
+ padding:18px;
  display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:9px;
- padding:15px 8px;
+ align-items:center;
+ justify-content:space-between;
 }
-nav span{
- background:white;
- padding:12px 16px;
- border-radius:25px;
- box-shadow:0 2px 8px #d4e9dd;
+.logo{font-size:25px;font-weight:bold;color:#078653}
+header button,.new{
+ border:0;border-radius:12px;
+ padding:12px;background:white;
 }
-main{max-width:650px;margin:auto;padding:12px}
-h2{text-align:center}
-.cards{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+main{max-width:750px;margin:auto;padding:20px}
+h1{text-align:center;color:#087c51}
+.welcome{text-align:center;margin:55px 0 35px}
+.robot{font-size:65px}
+.welcome p{color:#537566}
+.suggestions{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px
 }
 .card{
- background:white;
- padding:20px 10px;
- border-radius:20px;
- text-align:center;
- box-shadow:0 3px 12px #dcefe5;
+ background:white;border:1px solid #d8eee1;
+ border-radius:18px;padding:18px;text-align:center;
 }
-.card b{font-size:27px}
-.chat{
- background:white;
- margin-top:22px;
- padding:16px;
- border-radius:22px;
- box-shadow:0 3px 12px #dcefe5;
+.chatbox{
+ background:white;border-radius:20px;
+ padding:15px;margin-top:25px;
+ min-height:130px;
+ box-shadow:0 3px 15px #dceee3;
 }
-.message{
- padding:13px;
- border-radius:16px;
- background:#e8f2ff;
- margin:12px 0;
+#messages{display:flex;flex-direction:column;gap:12px}
+.msg{
+ padding:12px 15px;border-radius:16px;
+ max-width:85%;overflow-wrap:anywhere;
 }
-.user{
- background:#c9f5dd;
- text-align:right;
+.user{background:#d3f5e1;align-self:flex-end}
+.bot{background:#f0f4f2;align-self:flex-start}
+form{
+ display:flex;gap:8px;margin-top:15px;
 }
-form{display:flex;gap:8px;margin-top:15px}
 input{
- flex:1;
- min-width:0;
- border:1px solid #9bdcba;
- border-radius:25px;
- padding:14px;
- font-size:15px;
+ flex:1;min-width:0;padding:14px;
+ border:1px solid #b9ddc9;border-radius:25px;
+ font-size:16px;
 }
-button{
- background:#08a568;
- color:white;
- border:0;
- padding:13px 18px;
- border-radius:25px;
+.send{
+ background:#078b59;color:white;
+ border:0;border-radius:25px;padding:12px 18px;
 }
-footer{text-align:center;padding:22px;color:#16845a}
+footer{text-align:center;padding:20px;color:#638273}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🤖</div>
-<h1>Aniket AI 💚</h1>
-<h3>पूछो कुछ भी, मैं मदद करूँगी 😊</h3>
-<p>आपका अपना Smart AI Assistant</p>
+<div class="logo">🤖 Aniket AI</div>
+<button onclick="newChat()">＋ New Chat</button>
 </header>
 
-<nav>
-<span>🏠 Home</span>
-<span>🎓 Study</span>
-<span>💻 Tools</span>
-<span>⭐ Fun</span>
-</nav>
-
 <main>
-<h2>आप क्या करना चाहते हैं?</h2>
-<div class="cards">
-<div class="card"><b>📚</b><p>Study</p></div>
-<div class="card"><b>🛠️</b><p>AI Tools</p></div>
-<div class="card"><b>💻</b><p>Coding</p></div>
-<div class="card"><b>✨</b><p>Explore</p></div>
+<div class="welcome">
+<div class="robot">🤖</div>
+<h1>Hello, I'm Aniket AI 💚</h1>
+<p>आपका अपना Smart AI Assistant</p>
+<p>आज मैं आपकी क्या मदद करूँ?</p>
 </div>
 
-<div class="chat">
-<h3>💬 Aniket AI Chat</h3>
+<div class="suggestions">
+<div class="card">📚<p>Study Help</p></div>
+<div class="card">💻<p>Coding Help</p></div>
+<div class="card">🌐<p>Technology</p></div>
+<div class="card">✨<p>Creative Ideas</p></div>
+</div>
+
+<div class="chatbox">
+<h3>💬 Chat with Aniket AI</h3>
 <div id="messages">
-<div class="message">Hello! मैं आपकी कैसे मदद करूँ? 😊</div>
+<div class="msg bot">नमस्ते! 😊 अपना सवाल लिखिए।</div>
 </div>
 <form id="chatForm">
-<input id="question" placeholder="Type here..." required>
-<button>Send ➤</button>
+<input id="question" placeholder="Message Aniket AI..." required>
+<button class="send">➤</button>
 </form>
 </div>
 </main>
 
-<footer>Learn • Explore • Grow ♡</footer>
+<footer>Made with 💚 by Aniket AI</footer>
 
 <script>
-document.getElementById("chatForm").addEventListener("submit",function(e){
+const form=document.getElementById("chatForm");
+const input=document.getElementById("question");
+const messages=document.getElementById("messages");
+
+form.addEventListener("submit",function(e){
  e.preventDefault();
- const input=document.getElementById("question");
- const box=document.getElementById("messages");
+ const text=input.value.trim();
+ if(!text)return;
  const msg=document.createElement("div");
- msg.className="message user";
- msg.textContent=input.value;
- box.appendChild(msg);
+ msg.className="msg user";
+ msg.textContent=text;
+ messages.appendChild(msg);
  input.value="";
+ messages.scrollIntoView({behavior:"smooth"});
 });
+
+function newChat(){
+ messages.innerHTML='<div class="msg bot">नमस्ते! 😊 अपना सवाल लिखिए।</div>';
+}
 </script>
 </body>
 </html>
-
