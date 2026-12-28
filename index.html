@@ -8,12 +8,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#effaf4;
  color:#173c2e;
 }
+
 header{
  background:#d4f5e2;
  padding:18px;
@@ -21,67 +23,120 @@ header{
  justify-content:space-between;
  align-items:center;
 }
-.logo{font-size:23px;font-weight:bold;color:#087b50}
-button{cursor:pointer;font-size:15px}
-header button{
- border:0;padding:10px 14px;
- border-radius:12px;background:white;
+
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:#087b50;
 }
+
+button{cursor:pointer;font-size:15px}
+
+header button{
+ border:0;
+ padding:10px 14px;
+ border-radius:12px;
+ background:white;
+}
+
 main{max-width:760px;margin:auto;padding:18px}
+
 .hero{text-align:center;padding:30px 10px}
 .robot{font-size:65px}
 h1{color:#078451}
 .hero p{font-size:17px}
+
 .tools{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:12px;margin:20px 0;
+ gap:12px;
+ margin:20px 0;
 }
+
 .tool{
- background:white;padding:20px;
- border-radius:18px;text-align:center;
+ background:white;
+ padding:20px;
+ border-radius:18px;
+ text-align:center;
  box-shadow:0 3px 12px #dcece2;
  font-size:17px;
 }
+
 .chat{
- background:white;padding:16px;
+ background:white;
+ padding:16px;
  border-radius:20px;
  min-height:250px;
  box-shadow:0 3px 15px #dcece2;
 }
+
 #messages{
- display:flex;flex-direction:column;
- gap:12px;min-height:120px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ min-height:120px;
 }
+
 .msg{
  padding:12px 15px;
  border-radius:16px;
  max-width:85%;
  overflow-wrap:anywhere;
 }
+
 .bot{background:#edf5ef;align-self:flex-start}
 .user{background:#d5f4e2;align-self:flex-end}
-form{display:flex;gap:8px;margin-top:18px}
+
+form{
+ display:flex;
+ gap:8px;
+ margin-top:18px;
+ align-items:center;
+}
+
 input{
- flex:1;min-width:0;
- padding:14px;border:1px solid #c4dfce;
- border-radius:25px;font-size:16px;
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border:1px solid #c4dfce;
+ border-radius:25px;
+ font-size:16px;
 }
-.send{
- border:0;background:#078651;
- color:white;border-radius:25px;
- padding:12px 18px;
+
+.send,.mic{
+ border:0;
+ background:#078651;
+ color:white;
+ border-radius:25px;
+ padding:12px 16px;
 }
-footer{text-align:center;padding:25px;color:#668576}
+
+.mic{font-size:20px}
+
+#voiceStatus{
+ font-size:13px;
+ color:#668576;
+ margin-top:8px;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#668576;
+}
+
 .dark{background:#15251f;color:white}
 .dark header{background:#203a30}
 .dark .tool,.dark .chat{background:#263b32}
 .dark .bot{background:#344c40}
+.dark .user{background:#205c42}
 .dark input{background:#263b32;color:white}
+.dark #voiceStatus{color:#b5d7c2}
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="logo">🤖 Aniket AI 💚</div>
  <div>
@@ -91,36 +146,47 @@ footer{text-align:center;padding:25px;color:#668576}
 </header>
 
 <main>
- <section class="hero">
-  <div class="robot">🤖</div>
-  <h1>Aniket AI</h1>
-  <h2>नमस्ते! आपका स्वागत है 😊</h2>
-  <p>आपका अपना Smart AI Assistant</p>
-  <p>आज मैं आपकी क्या मदद करूँ?</p>
- </section>
 
- <div class="tools">
-  <div class="tool">📚<p>Study Help</p></div>
-  <div class="tool">💻<p>Coding Help</p></div>
-  <div class="tool">🛠️<p>AI Tools</p></div>
-  <div class="tool">✨<p>Creative Ideas</p></div>
+<section class="hero">
+ <div class="robot">🤖</div>
+ <h1>Aniket AI</h1>
+ <h2>नमस्ते! आपका स्वागत है 😊</h2>
+ <p>आपका अपना Smart AI Assistant</p>
+ <p>आज मैं आपकी क्या मदद करूँ?</p>
+</section>
+
+<div class="tools">
+ <div class="tool">📚<p>Study Help</p></div>
+ <div class="tool">💻<p>Coding Help</p></div>
+ <div class="tool">🛠️<p>AI Tools</p></div>
+ <div class="tool">✨<p>Creative Ideas</p></div>
+</div>
+
+<section class="chat">
+ <h3>💬 Chat with Aniket AI</h3>
+
+ <div id="messages">
+  <div class="msg bot">
+   नमस्ते! मैं Aniket AI हूँ। अपना सवाल लिखिए। 💚
+  </div>
  </div>
 
- <section class="chat">
-  <h3>💬 Chat with Aniket AI</h3>
-  <div id="messages">
-   <div class="msg bot">
-    नमस्ते! मैं Aniket AI हूँ। अपना सवाल लिखिए। 💚
-   </div>
-  </div>
+ <form id="chatForm">
 
-  <form id="chatForm">
-   <input id="question"
-    placeholder="यहाँ अपना मैसेज लिखें..."
-    autocomplete="off" required>
-   <button class="send">➤</button>
-  </form>
- </section>
+  <input id="question"
+   placeholder="यहाँ अपना मैसेज लिखें..."
+   autocomplete="off" required>
+
+  <button type="button" class="mic"
+   id="micBtn" onclick="startVoice()">🎤</button>
+
+  <button type="submit" class="send">➤</button>
+
+ </form>
+
+ <div id="voiceStatus"></div>
+
+</section>
 </main>
 
 <footer>
@@ -128,32 +194,105 @@ footer{text-align:center;padding:25px;color:#668576}
 </footer>
 
 <script>
+
 const form=document.getElementById("chatForm");
 const input=document.getElementById("question");
 const messages=document.getElementById("messages");
+const voiceStatus=document.getElementById("voiceStatus");
 
 form.addEventListener("submit",function(e){
+
  e.preventDefault();
+
  let value=input.value.trim();
  if(!value)return;
 
- let msg=document.createElement("div");
- msg.className="msg user";
- msg.textContent=value;
- messages.appendChild(msg);
+ addMessage(value,"user");
 
  input.value="";
- messages.scrollIntoView({behavior:"smooth"});
+
+ addMessage(
+  "AI से जवाब पाने के लिए अभी API जोड़नी बाकी है। 💚",
+  "bot"
+ );
+
 });
 
+function addMessage(text,type){
+
+ let msg=document.createElement("div");
+
+ msg.className="msg "+type;
+ msg.textContent=text;
+
+ messages.appendChild(msg);
+
+ messages.scrollIntoView({behavior:"smooth"});
+
+}
+
 function newChat(){
+
  messages.innerHTML=
  '<div class="msg bot">नमस्ते! 😊 नया Chat शुरू करें।</div>';
+
 }
 
 function toggleDark(){
+
  document.body.classList.toggle("dark");
+
 }
+
+function startVoice(){
+
+ const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+
+  voiceStatus.textContent=
+  "आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है।";
+
+  return;
+ }
+
+ const recognition=new SpeechRecognition();
+
+ recognition.lang="hi-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ voiceStatus.textContent="🎤 बोलिए...";
+
+ recognition.onresult=function(event){
+
+  input.value=event.results[0][0].transcript;
+
+  voiceStatus.textContent="आपकी आवाज़ लिख दी गई है।";
+
+ };
+
+ recognition.onerror=function(){
+
+  voiceStatus.textContent="माइक इस्तेमाल नहीं हो पाया।";
+
+ };
+
+ recognition.onend=function(){
+
+  if(!input.value){
+   voiceStatus.textContent="माइक बंद हो गया।";
+  }
+
+ };
+
+ recognition.start();
+
+}
+
 </script>
+
 </body>
 </html>
